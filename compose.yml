@@ -1,0 +1,44 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:3000"          # host:contenedor -> la API escucha en 3000 dentro del contenedor
+    environment:
+      PORT: 3000
+      DB_HOST: db             # nombre del servicio, NO "localhost" (ver Sección 5.3)
+      DB_PORT: 5432
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - bodega-net
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    # No se publica el puerto 5432 al host: solo es accesible dentro de la
+    # red interna "bodega-net", por el servicio "api".
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - bodega-net
+
+networks:
+  bodega-net:
+    driver: bridge
+
+volumes:
+  db-data:

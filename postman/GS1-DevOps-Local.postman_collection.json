@@ -1,0 +1,209 @@
+{
+	"info": {
+		"name": "GS1 DevOps - Productos (LOCAL)",
+		"description": "API de productos/categorias - apunta a http://localhost:8080 (docker compose local)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		}
+	],
+	"item": [
+		{
+			"name": "Crear producto",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"codigo\": \"OFI-002\",\n  \"nombre\": \"Caja de lapiceros\",\n  \"stock\": 15,\n  \"id_categoria\": 3\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/productos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"productos"
+					]
+				}
+			}
+		},
+		{
+			"name": "Listar productos",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "{{baseUrl}}/productos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"productos"
+					]
+				}
+			}
+		},
+		{
+			"name": "Consultar producto",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "{{baseUrl}}/productos/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"productos",
+						"1"
+					]
+				}
+			}
+		},
+		{
+			"name": "Editar producto",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"codigo\": \"OFI-002\",\n  \"nombre\": \"Caja de lapiceros (editada)\",\n  \"stock\": 20,\n  \"id_categoria\": 3\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/productos/6",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"productos",
+						"6"
+					]
+				}
+			}
+		},
+		{
+			"name": "Eliminar producto (baja logica)",
+			"request": {
+				"method": "DELETE",
+				"url": {
+					"raw": "{{baseUrl}}/productos/6",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"productos",
+						"6"
+					]
+				}
+			}
+		},
+		{
+			"name": "Errores esperados",
+			"item": [
+				{
+					"name": "Codigo repetido",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigo\": \"BEB-001\",\n  \"nombre\": \"x\",\n  \"stock\": 1,\n  \"id_categoria\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/productos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"productos"
+							]
+						}
+					}
+				},
+				{
+					"name": "Stock negativo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigo\": \"ZZZ\",\n  \"nombre\": \"x\",\n  \"stock\": -5,\n  \"id_categoria\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/productos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"productos"
+							]
+						}
+					}
+				},
+				{
+					"name": "Categoria que no existe",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigo\": \"YYY\",\n  \"nombre\": \"x\",\n  \"stock\": 1,\n  \"id_categoria\": 999\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/productos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"productos"
+							]
+						}
+					}
+				},
+				{
+					"name": "Id que no existe",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/productos/999",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"productos",
+								"999"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
