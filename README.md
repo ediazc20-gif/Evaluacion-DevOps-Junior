@@ -48,34 +48,32 @@ Node.js 20 + Express para la API, PostgreSQL 16 de base de datos, y pg (node-pos
 
 Solo Docker y Docker Compose (v2, el comando `docker compose`). No hace falta tener Node ni PostgreSQL instalados, todo corre en contenedores.
 
-## Configuración
+## Para levantarla
 
+1. Configurar las variables de entorno
 ```bash
 cp .env.example .env
 ```
-
 Y editas `.env` con el usuario/clave que quieras para la base. Ese archivo no se sube al repo (está en `.gitignore`); lo que sí se versiona es `.env.example`, que solo documenta qué variables existen, sin valores reales.
 
-## Para levantarla
-
+2. Levantar los contenedores
 ```bash
 docker compose up --build
 ```
-
 Eso levanta dos contenedores. El de `db` corre `schema.sql` y `seed.sql` solo la primera vez, y el puerto 5432 no se publica al host, solo lo ve la API dentro de la red del proyecto. El de `api` escucha en el 3000 adentro pero queda publicado en el 8080 del host.
 
-Para ver cómo van los servicios:
+3. Ver cómo van los servicios
 ```bash
 docker compose ps
 docker compose logs -f api
 ```
 
-Para apagar todo (sin perder los datos):
+4. Apagar todo (sin perder los datos)
 ```bash
 docker compose down
 ```
 
-Y si quieres empezar desde cero (borra los datos también):
+5. Empezar desde cero, si hace falta (esto sí borra los datos)
 ```bash
 docker compose down -v
 ```
@@ -94,24 +92,32 @@ Base local: `http://localhost:8080`
 
 ### Ejemplos con curl
 
+1. Crear un producto (id_categoria=1 es "Bebidas" según seed.sql)
 ```bash
-# Crear un producto (id_categoria=1 es "Bebidas" según seed.sql)
 curl -i -X POST http://localhost:8080/productos \
   -H "Content-Type: application/json" \
   -d '{"codigo":"BEB-004","nombre":"Te helado 500ml","stock":40,"id_categoria":1}'
+```
 
-# Listar activos
+2. Listar activos
+```bash
 curl -i http://localhost:8080/productos
+```
 
-# Consultar uno
+3. Consultar uno
+```bash
 curl -i http://localhost:8080/productos/1
+```
 
-# Modificar
+4. Modificar
+```bash
 curl -i -X PUT http://localhost:8080/productos/1 \
   -H "Content-Type: application/json" \
   -d '{"codigo":"BEB-001","nombre":"Agua pura 600ml","stock":150,"id_categoria":1}'
+```
 
-# Baja lógica
+5. Baja lógica
+```bash
 curl -i -X DELETE http://localhost:8080/productos/1
 ```
 

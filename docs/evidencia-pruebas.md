@@ -26,19 +26,19 @@ Estas pruebas las corrí con Postman, contra la API ya desplegada en el Droplet 
 
 ## Casos de error esperados
 
-**Código duplicado** — `409 Conflict`
+**1. Código duplicado** — `409 Conflict`
 
 ![Error código duplicado](./postman-06-error-codigo-duplicado.png)
 
-**Stock negativo** — `400 Bad Request`
+**2. Stock negativo** — `400 Bad Request`
 
 ![Error stock negativo](./postman-07-error-stock-negativo.png)
 
-**Categoría inexistente** — `400 Bad Request`
+**3. Categoría inexistente** — `400 Bad Request`
 
 ![Error categoría inexistente](./postman-08-error-categoria-inexistente.png)
 
-**Id inexistente** — `404 Not Found`
+**4. Id inexistente** — `404 Not Found`
 
 ![Error id inexistente](./postman-09-error-id-inexistente.png)
 
